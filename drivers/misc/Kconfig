@@ -641,4 +641,12 @@ source "drivers/misc/uacce/Kconfig"
 source "drivers/misc/pvpanic/Kconfig"
 source "drivers/misc/mchp_pci1xxxx/Kconfig"
 source "drivers/misc/keba/Kconfig"
+config NANHU_IRQ_SECURITY_TEST
+	bool "Nanhu local security validation probes"
+	depends on RISCV && 64BIT
+	default n
+	help
+	  Fixed S-mode MMIO and MPXY probes for isolated QEMU test images.
+	  Do not enable this driver in production kernels.
+
 endmenu
